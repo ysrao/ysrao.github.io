@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="Plain-language interactive page showing that on tiny IoT sensors a small learned coder warned better than KDC-inspired tokens picked by the Llama AI model. It covers water level, air quality, wind/pressure and soil moisture, shows the range of each gap, and has a play demo and buttons to try each setting. Deep green and white page; companion to the paper Does KDC Extend to a Thin-Client IoT Scalar Sensor?">
 <title>KDC on thin sensors</title>
 <meta name="claude:search" content="Plain-language interactive page on how little data a tiny IoT sensor can send and still raise the right alarm. It compares KDC-inspired tokens, a small learned coder and a simple rule on water level, air quality, wind/pressure and soil moisture data. Readers tap buttons to change the sensor, dictionary size and tokens sent, and drag a slider for the cost of a new job. Deep green and white page; companion to the paper Does KDC Extend to a Thin-Client IoT Scalar Sensor?">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
@@ -36,20 +36,20 @@ header p{color:#d5e5df}
 @media(max-width:520px){#hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header><div class="in">
-<h1>KDC-inspired tokens vs learned coder on tiny sensors</h1>
-<p>A small battery sensor takes readings and sends them by radio to a gateway, which decides whether to warn you. Sending costs battery and airtime. So how little can it send and still raise the right alarm? We compare tokens, the idea behind KDC, with our learned coder on four kinds of sensor data. A simple rule is there as a check.</p>
+<h1>On a tiny sensor, a small learned coder warned better than tokens picked by an AI model</h1>
+<p>A small battery sensor takes readings and sends them by radio to a gateway, which decides whether to warn you. Sending costs battery and airtime. So how little can it send and still raise the right alarm? We compare our learned coder with tokens, the idea behind KDC, on four kinds of sensor data. A simple rule is there as a check.</p>
 <div id="ways">
 <div><h2>KDC-inspired tokens</h2><div class="flow"><span>Sensor looks up a shared dictionary</span><b>1 to 4 bytes</b><span>Gateway looks up the same dictionary</span></div>
-<p>Both ends hold the same list of typical patterns. The sensor sends only the pattern numbers. Those numbers are the tokens.</p></div>
+<p>Both ends hold the same list of typical patterns. The sensor sends only the pattern numbers, which are the tokens. Something must pick which ones to send: an AI model called Llama, or a simple average.</p></div>
 <div><h2>Learned coder</h2><div class="flow"><span>Small neural network squeezes the readings</span><b>8 bytes</b><span>Its other half decides</span></div>
-<p>Our own method: two small networks trained together for one job. The paper calls this the learned pair.</p></div>
+<p>Our own method: two small networks trained together for one job.</p></div>
 <div><h2>Simple rule</h2><div class="flow"><span>Sensor checks readings against fixed limits</span><b>A short report</b><span>Gateway raises the alarm</span></div>
 <p>A check written by a person, with no AI. In our water level study, its report may use up to 20 bytes. It shows whether the other methods are worth it.</p></div>
 </div>
 <p><strong>And raw data?</strong> Sending every reading takes 256 bytes each time. All three methods exist to avoid that.</p>
 <p><strong>What is KDC?</strong> Knowledge-Driven Communication, from UC San Diego, sends meaning in place of raw data. It was built for cameras and similar rich sensors, and needs large AI models at both ends. A tiny sensor cannot hold those, so this test uses a cut-down version.</p>
-<h2 id="res">The result: tokens send less, but match the learned coder on only one sensor in four</h2>
-<p>The score is F1. 1.0 means every event was caught with no false alarms, and 0 means none were caught. Longer bars are better.</p>
+<h2 id="res">The learned coder beat tokens picked by the AI model on all three sensors tested, clearly so on two</h2>
+<p>The score is F1. 1.0 means every event was caught with no false alarms, and 0 means none were caught. Longer bars are better. Tokens picked without the AI model come much closer.</p>
 <div id="hero"></div>
 <div class="figs">
 <div><b>3 bytes, not 8</b><span>on air quality, where tokens tie the learned coder</span></div>
@@ -60,6 +60,20 @@ header p{color:#d5e5df}
 <p class="small">What each one watches for. Water level: flood warning. Air quality: dust. Wind/pressure: storm landfall within 24 hours. Soil moisture: drying below a threshold.</p>
 <p class="small">Rao S. Yenamandra, DigitalTwinSim, 2027. Companion to “Does KDC Extend to a Thin-Client IoT Scalar Sensor?”</p>
 </div></header>
+
+<style>
+#rng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:28px}
+.g{margin-top:20px}.g .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}.g .x{position:relative;height:26px;margin-top:4px;background:var(--soft)}
+.g .z{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.g u{position:absolute;top:10px;height:6px;background:var(--dim)}.g.c u{background:var(--tok)}.g i{position:absolute;top:5px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--dim)}.g.c i{background:var(--tok)}
+.ax{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim);margin-top:10px}
+@media(max-width:800px){#rng{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section><div class="in">
+<h2>How sure are we? The range of each gap</h2>
+<p>A test with few events can mislead by chance. Each line shows the range the true gap could plausibly lie in, and the dot is the gap we measured. If the whole line is to the right of the upright mark, the learned coder is clearly better. If the line crosses the mark, we cannot tell.</p>
+<div id="rng"></div>
+<p class="small dim">Gap in F1, learned coder minus tokens, with a 95% range from a rough resampling of the test counts. It treats the two methods as independent. A paired test on the same readings is still to be done.</p>
+</div></section>
 
 <style>
 #demo{display:flex;gap:16px;align-items:center;margin-top:24px;padding:16px;background:var(--soft)}#demo p{margin:0;min-height:3.1em;display:flex;align-items:center}#play{flex:none;background:var(--tok);color:var(--ontok);border-color:var(--tok)}
@@ -138,12 +152,13 @@ dl{margin:18px 0 0}dt{font-weight:600;margin-top:14px}dd{margin:0;color:var(--di
 <dt><code>data_loaders.py</code></dt><dd>Training, validation and test splits for the four cases, named flood, dust, storm and soil in the code</dd>
 <dt><code>costing.py</code>, <code>costs_extra.json</code></dt><dd>Sensor cost and task-change arithmetic</dd>
 <dt><code>results.json</code></dt><dd>Every score and count used on this page</dd>
-<dt><code>summary.md</code>, <code>paper.docx</code></dt><dd>Run summary and the two-page paper</dd></dl></div>
+<dt><code>summary.md</code>, <code>paper.docx</code></dt><dd>Run summary and the paper</dd></dl></div>
 <div><h2>How far the result reaches</h2><ul>
 <li>It measures a KDC-inspired scheme, not KDC itself, which runs pretrained encoders on the sensing device and avoids a predefined codebook (the dictionary).</li>
 <li>It covers scalar sensors only, and makes no claim about KDC on images, video or LiDAR.</li>
 <li>Event counts are small: 26 test events for air quality and 19 for soil moisture. The air quality tie is 21 events caught against 23, with fewer false alarms.</li>
-<li>The “KDC-inspired tokens” bars pick the best of several settings by test score, which flatters tokens slightly.</li>
+<li>The “best tokens without Llama” bars pick the best of several settings by test score, which flatters tokens slightly.</li>
+<li>Only one AI model was tested, the small Llama 3.2 1B, working from simple text descriptions, and each setting was trained once. We cannot say whether a larger model would pick better.</li>
 <li>The best wind/pressure and soil moisture results send all four tokens, so nothing had to choose between them.</li>
 <li>Wind/pressure data come from storm-track records and soil moisture data from a weather archive, not from single field sensors.</li>
 <li>The learned coder’s published scores were reproduced exactly in all four cases before tokens were scored.</li></ul>
@@ -164,9 +179,12 @@ const $=i=>document.getElementById(i),f1=a=>2*a[0]/(2*a[0]+a[1]+a[2]),f=x=>x.toF
 const best=c=>Object.keys(D[c]).filter(k=>k.endsWith('p')).reduce((a,b)=>f1(D[c][b])>f1(D[c][a])?b:a);
 
 $('hero').innerHTML=Object.keys(D).map(c=>{const k=best(c),b=BY[k.slice(0,-2)];
- return `<div><h3>${NM[c]}</h3>`+[['KDC-inspired tokens, '+b+' B',D[c][k],'#e6f5c8'],['Learned coder, 8 B',D[c].pair,'#fff'],['Simple rule',D[c].rule,'#8fb5aa']].map(([n,a,col])=>`<div class="r"><div class="l"><span>${n}</span><b class="n">${f(f1(a))}</b></div><div class="t"><i style="width:${f1(a)*100}%;background:${col}"></i></div></div>`).join('')+'</div>'}).join('');
+ return `<div><h3>${NM[c]}</h3>`+[['Learned coder, 8 B',D[c].pair,'#e6f5c8'],['Tokens picked by Llama, 3 B',D[c]['256-2-l'],'#ff6f59'],['Best tokens without Llama, '+b+' B',D[c][k],'#fff'],['Simple rule',D[c].rule,'#8fb5aa']].map(([n,a,col])=>!a?`<div class="r"><div class="l"><span>Tokens picked by Llama</span><b>not tested</b></div><div class="t"></div></div>`:`<div class="r"><div class="l"><span>${n}</span><b class="n">${f(f1(a))}</b></div><div class="t"><i style="width:${f1(a)*100}%;background:${col}"></i></div></div>`).join('')+'</div>'}).join('');
 
-let S={c:'Dust',k:'256',n:'2',r:'p',d:3};
+let S={c:'Flood',k:'256',n:'2',r:'l',d:3};
+const RG=[['Learned coder vs tokens picked by Llama',[['Water level',.158,.099,.218],['Wind/pressure',.192,.090,.2951],['Air quality',.121,-.084,.333]]],['Learned coder vs best tokens without Llama',[['Water level',.116,.056,.177],['Wind/pressure',.009,-.084,.101],['Air quality',-.002,-.190,.188],['Soil moisture',.050,-.088,.187]]]];
+const Y=v=>(v+.2)/.55*100,sg=v=>(v<0?'−':'+')+Math.abs(v).toFixed(2);
+$('rng').innerHTML=RG.map(([n,a])=>`<div><h3>${n}</h3>`+a.map(([s,m,lo,hi])=>`<div class="g ${lo>0?'c':''}"><div class="l"><span>${s}: <b>${lo>0?'clearly better':'cannot tell'}</b></span><span class="n">${sg(lo)} to ${sg(hi)}</span></div><div class="x"><span class="z" style="left:${Y(0)}%"></span><u style="left:${Y(lo)}%;width:${Y(hi)-Y(lo)}%"></u><i style="left:${Y(m)}%"></i></div></div>`).join('')+'<div class="ax"><span>← tokens better</span><span>learned coder better →</span></div></div>').join('');
 const C=[['c','Sensor',Object.keys(D).map(x=>[x,NM[x]])],['k','Dictionary size',[['256','256 patterns'],['64','64 patterns']]],['n','Tokens sent',[['4','All four'],['2','Top two'],['1','Top one']]],['r','Who picks the tokens',[['p','Simple average'],['l','Llama 3.2 1B']]]];
 $('ctl').innerHTML=C.map(([g,l,o])=>`<fieldset><legend>${l}</legend><div class="seg">${o.map(([v,t])=>`<button type="button" id="${g}-${v}" data-g="${g}" data-v="${v}">${t}</button>`).join('')}</div></fieldset>`).join('');
 const P=['M0 44C15 40 25 46 50 40S80 42 100 38','M0 38C20 40 40 30 60 34S90 30 100 28','M0 28C20 26 40 18 60 20S90 10 100 10','M0 10C20 6 40 8 55 14S85 24 100 26'],KEEP={4:[0,1,2,3],2:[2,3],1:[2]};
@@ -179,7 +197,7 @@ function draw(){
  $('det').textContent=`Catches ${a[0]} of ${a[0]+a[2]} events and raises ${a[1]} false alarms in ${a[1]+a[3]} quiet batches. The learned coder catches ${D[S.c].pair[0]} with ${D[S.c].pair[1]} false alarms.`;
  $('out').innerHTML=[['Tokens',x,'--tok'],['Learned coder',p,'--pair'],['Simple rule',f1(D[S.c].rule),'--pair']].map(([n,v,c])=>`<div class="row"><span>${n}</span><div><div class="bar" style="width:${v*100}%;background:var(${c})"></div></div><b class="n">${f(v)}</b></div>`).join('');
 }
-const DEMO=[['Dust','256','2','p','Start with air quality. The sensor sends two tokens, only 3 bytes, and ties the learned coder.'],['Dust','256','2','l','Now Llama, the AI model, picks the two tokens. Same bytes, but the score drops.'],['Dust','256','1','p','Back to the simple average, sending just one token. That is 2 bytes, and the score is lower.'],['Flood','64','2','p','Switch to water level. This is the best the tokens can do here, and the learned coder and the simple rule both beat it.'],['Storm','256','4','p','On wind/pressure, sending all four tokens comes close to the learned coder with half the bytes.']];
+const DEMO=[['Flood','256','2','l','Start with water level. Llama, the AI model, picks two tokens to send, 3 bytes. The learned coder does much better.'],['Storm','256','2','l','On wind/pressure the gap is even wider. Llama is a poor judge of which tokens matter.'],['Storm','256','4','p','Now send all four tokens, so nobody has to pick. That is 4 bytes, and the tokens almost catch up.'],['Dust','256','2','p','On air quality, a simple average picks the tokens. They tie the learned coder with only 3 bytes.'],['Flood','64','2','p','Back to water level, with the best tokens we found. The learned coder is still clearly ahead.']];
 let tm=0;
 function stop(msg){clearTimeout(tm);tm=0;$('play').textContent='▶ Play demo';$('cap').textContent=msg}
 function step(i){if(i>=DEMO.length)return stop('That is the demo. Now press the buttons yourself: pick a sensor, then change one thing at a time.');
