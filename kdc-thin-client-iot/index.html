@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KDC on thin sensors</title>
-<meta name="claude:search" content="Interactive companion page to the paper Does KDC Extend to a Thin-Client IoT Scalar Sensor? It compares KDC-inspired semantic tokens, a small learned encoder-decoder pair and a hand-crafted rule on flood, dust, storm and soil sensor data. Readers switch case, codebook size, tokens sent and ranking to see F1, misses and bytes, and move a slider for task-change cost. Deep green and white research results page.">
+<meta name="claude:search" content="Interactive companion page to the paper Does KDC Extend to a Thin-Client IoT Scalar Sensor? It compares KDC-inspired semantic tokens, a small learned encoder-decoder pair and a hand-crafted rule on water level, air quality, wind/pressure and soil moisture data. Readers switch case, codebook size, tokens sent and ranking to see F1, misses and bytes, and move a slider for task-change cost. Deep green and white research results page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a17);--ink:light-dark(#10231f,#e9f2ee);--dim:light-dark(#4d625c,#a6bab3);--line:light-dark(#cfdad6,#2b423b);--tok:light-dark(#00463c,#d3eda0);--ontok:light-dark(#fff,#0b1a17);--pair:light-dark(#7f9690,#7f9690);--soft:light-dark(#e6f5c8,#16352d);--bad:light-dark(#c93a22,#ff8a76)}
@@ -36,11 +36,12 @@ header p{color:#d5e5df}
 <p>Knowledge-Driven Communication (KDC) needs large pretrained models at both ends, which a microcontroller cannot hold. This test uses a cut-down, KDC-inspired scheme that does fit. Bars show F1 on held-out test data; higher is better.</p>
 <div id="hero"></div>
 <div class="figs">
-<div><b>3 B, not 8</b><span>per window on dust, where tokens tie the pair</span></div>
+<div><b>3 B, not 8</b><span>per window on air quality, where tokens tie the pair</span></div>
 <div><b>10 of 12</b><span>matched comparisons where a simple average ranks tokens better than Llama 3.2 1B</span></div>
 <div><b>4 KB</b><span>for a 256-entry codebook, held identically at both ends</span></div>
 <div><b>2.47 GB</b><span>for the language model, which can only sit at the gateway</span></div>
 </div>
+<p class="small">Water level: flood warning. Air quality: dust. Wind/pressure: storm landfall within 24 hours. Soil moisture: drying below a threshold.</p>
 <p class="small">Rao S. Yenamandra, DigitalTwinSim, 2027. Companion to “Does KDC Extend to a Thin-Client IoT Scalar Sensor?”</p>
 </div></header>
 
@@ -78,7 +79,7 @@ button[aria-pressed=true]{background:var(--tok);color:var(--ontok);border-color:
 <h2>The language model’s ranking rarely earns its place</h2>
 <p>When only some tokens are sent, something must rank them. The prototype is the average of training pieces from real events. The alternative is Llama 3.2 1B comparing text descriptions. Llama scored its tokens within a narrow band, 0.887 to 0.935, so it barely separates them.</p>
 <div id="duel"></div>
-<p class="small dim">Each line runs from F1 0.3 to 0.8. Filled dot: prototype. Open dot: Llama. No Llama ranking was built for soil.</p>
+<p class="small dim">Each line runs from F1 0.3 to 0.8. Filled dot: prototype. Open dot: Llama. No Llama ranking was built for soil moisture.</p>
 </div></section>
 
 <style>
@@ -115,16 +116,17 @@ dl{margin:18px 0 0}dt{font-weight:600;margin-top:14px}dd{margin:0;color:var(--di
 <div><h2>What is in the repo</h2><dl>
 <dt><code>kdc_experiment.py</code></dt><dd>Codebooks, prototype ranking, decoder heads and all F1 scores</dd>
 <dt><code>llm_bins.py</code></dt><dd>Token ranking by Llama 3.2 1B at the gateway</dd>
-<dt><code>data_loaders.py</code></dt><dd>Training, validation and test splits for the four cases</dd>
+<dt><code>data_loaders.py</code></dt><dd>Training, validation and test splits for the four cases, named flood, dust, storm and soil in the code</dd>
 <dt><code>costing.py</code>, <code>costs_extra.json</code></dt><dd>Sensor cost and task-change arithmetic</dd>
 <dt><code>results.json</code></dt><dd>Every score and count used on this page</dd>
 <dt><code>summary.md</code>, <code>paper.docx</code></dt><dd>Run summary and the two-page paper</dd></dl></div>
 <div><h2>How far the result reaches</h2><ul>
 <li>It measures a KDC-inspired scheme, not KDC itself, which runs pretrained encoders on the sensing device and avoids a predefined codebook.</li>
 <li>It covers scalar sensors only, and makes no claim about KDC on images, video or LiDAR.</li>
-<li>Event counts are small: 26 test events for dust and 19 for soil. The dust tie is 21 events caught against 23, with fewer false alarms.</li>
+<li>Event counts are small: 26 test events for air quality and 19 for soil moisture. The air quality tie is 21 events caught against 23, with fewer false alarms.</li>
 <li>The “best token” bars pick the best of several settings by test score, which flatters tokens slightly.</li>
-<li>The best storm and soil results send all four tokens, so no ranking was involved.</li>
+<li>The best wind/pressure and soil moisture results send all four tokens, so no ranking was involved.</li>
+<li>Wind/pressure data come from storm-track records and soil moisture data from a weather archive, not from single field sensors.</li>
 <li>The pair’s published scores were reproduced exactly in all four cases before tokens were scored.</li></ul>
 <p class="small dim">KDC: Chen et al., “From Bits to Tokens”, USENIX NSDI ’26. Learned pair: <a href="https://doi.org/10.5281/zenodo.24544056">doi.org/10.5281/zenodo.24544056</a></p></div>
 </div></section>
@@ -137,15 +139,16 @@ Flood:{pair:[167,19,27,705],rule:[169,8,25,716],'256-4-p':[149,66,45,658],'256-2
 Dust:{pair:[23,18,3,116],rule:[26,68,0,66],'256-4-p':[22,19,4,115],'256-2-p':[21,14,5,120],'256-1-p':[23,27,3,107],'256-2-l':[15,12,11,122],'256-1-l':[10,6,16,128],'64-4-p':[23,19,3,115],'64-2-p':[21,17,5,117],'64-1-p':[18,24,8,110],'64-2-l':[14,13,12,121],'64-1-l':[14,22,12,112]},
 Storm:{pair:[92,100,12,196],rule:[88,79,16,217],'256-4-p':[91,102,13,194],'256-2-p':[74,117,30,179],'256-1-p':[75,140,29,156],'256-2-l':[52,86,52,210],'256-1-l':[58,122,46,174],'64-4-p':[83,97,21,199],'64-2-p':[47,93,57,203],'64-1-p':[102,214,2,82],'64-2-l':[51,96,53,200],'64-1-l':[43,107,61,189]},
 Soil:{pair:[14,84,5,341],rule:[10,23,9,402],'256-4-p':[12,96,7,329],'256-2-p':[11,87,8,338],'256-1-p':[9,93,10,332],'64-4-p':[16,178,3,247],'64-2-p':[16,199,3,226],'64-1-p':[18,244,1,181]}};
+const NM={Flood:'Water level',Dust:'Air quality',Storm:'Wind/pressure',Soil:'Soil moisture'};
 const BY={'256-4':4,'256-2':3,'256-1':2,'64-4':3,'64-2':2,'64-1':1};
 const $=i=>document.getElementById(i),f1=a=>2*a[0]/(2*a[0]+a[1]+a[2]),f=x=>x.toFixed(3);
 const best=c=>Object.keys(D[c]).filter(k=>k.endsWith('p')).reduce((a,b)=>f1(D[c][b])>f1(D[c][a])?b:a);
 
 $('hero').innerHTML=Object.keys(D).map(c=>{const k=best(c),b=BY[k.slice(0,-2)];
- return `<div><h3>${c}</h3>`+[['Best token, '+b+' B',D[c][k],'#e6f5c8'],['Learned pair, 8 B',D[c].pair,'#fff'],['Hand-made rule',D[c].rule,'#8fb5aa']].map(([n,a,col])=>`<div class="r"><div class="l"><span>${n}</span><b class="n">${f(f1(a))}</b></div><div class="t"><i style="width:${f1(a)*100}%;background:${col}"></i></div></div>`).join('')+'</div>'}).join('');
+ return `<div><h3>${NM[c]}</h3>`+[['Best token, '+b+' B',D[c][k],'#e6f5c8'],['Learned pair, 8 B',D[c].pair,'#fff'],['Hand-made rule',D[c].rule,'#8fb5aa']].map(([n,a,col])=>`<div class="r"><div class="l"><span>${n}</span><b class="n">${f(f1(a))}</b></div><div class="t"><i style="width:${f1(a)*100}%;background:${col}"></i></div></div>`).join('')+'</div>'}).join('');
 
 let S={c:'Dust',k:'256',n:'2',r:'p',d:3};
-const C=[['c','Sensor task',Object.keys(D).map(x=>[x,x])],['k','Codebook size',[['256','256 entries'],['64','64 entries']]],['n','Tokens sent',[['4','All four'],['2','Top two'],['1','Top one']]],['r','Ranked by',[['p','Prototype'],['l','Llama 3.2 1B']]]];
+const C=[['c','Sensor task',Object.keys(D).map(x=>[x,NM[x]])],['k','Codebook size',[['256','256 entries'],['64','64 entries']]],['n','Tokens sent',[['4','All four'],['2','Top two'],['1','Top one']]],['r','Ranked by',[['p','Prototype'],['l','Llama 3.2 1B']]]];
 $('ctl').innerHTML=C.map(([g,l,o])=>`<fieldset><legend>${l}</legend><div class="seg">${o.map(([v,t])=>`<button type="button" id="${g}-${v}" data-g="${g}" data-v="${v}">${t}</button>`).join('')}</div></fieldset>`).join('');
 const P=['M0 44C15 40 25 46 50 40S80 42 100 38','M0 38C20 40 40 30 60 34S90 30 100 28','M0 28C20 26 40 18 60 20S90 10 100 10','M0 10C20 6 40 8 55 14S85 24 100 26'],KEEP={4:[0,1,2,3],2:[2,3],1:[2]};
 function draw(){
@@ -160,7 +163,7 @@ function draw(){
 $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.g]=b.dataset.v;draw()});
 
 const X=v=>(v-.3)/.5*100;
-$('duel').innerHTML=['Flood','Dust','Storm'].map(c=>`<div><h3>${c}</h3>`+['256-2','256-1','64-2','64-1'].map(k=>{const p=f1(D[c][k+'-p']),l=f1(D[c][k+'-l']),[K,n]=k.split('-');
+$('duel').innerHTML=['Flood','Dust','Storm'].map(c=>`<div><h3>${NM[c]}</h3>`+['256-2','256-1','64-2','64-1'].map(k=>{const p=f1(D[c][k+'-p']),l=f1(D[c][k+'-l']),[K,n]=k.split('-');
  return `<div class="d"><div class="v"><span>${K} entries, top ${n==='2'?'two':'one'}</span><span class="n">${p>l?`<b>${f(p)}</b> vs ${f(l)}`:`${f(p)} vs <b style="color:var(--bad)">${f(l)}</b>, Llama wins`}</span></div><div class="tr"><u style="left:${X(Math.min(p,l))}%;width:${Math.abs(p-l)/.5*100}%"></u><i style="left:${X(p)}%"></i><i class="m" style="left:${X(l)}%"></i></div></div>`}).join('')+'</div>').join('');
 
 const T=[[1,'every day'],[7,'every week'],[14,'every two weeks'],[30,'every month'],[90,'every three months'],[365,'once a year']],U=[['Prototype vector only',16],['Ranking table, 64 entries',64],['Ranking table, 256 entries',256],['New codebook and ranking, 256 entries',4352],['Learned pair: new encoder',4496]];
