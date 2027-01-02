@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KDC on thin sensors</title>
-<meta name="claude:search" content="Plain-language interactive page on how little data a tiny IoT sensor can send and still raise the right alarm. It compares KDC-style codes, a small learned coder and a simple rule on water level, air quality, wind/pressure and soil moisture data. Readers tap buttons to change the sensor, dictionary size and codes sent, and drag a slider for the cost of a new job. Deep green and white page; companion to the paper Does KDC Extend to a Thin-Client IoT Scalar Sensor?">
+<meta name="claude:search" content="Plain-language interactive page on how little data a tiny IoT sensor can send and still raise the right alarm. It compares KDC-inspired tokens, our small learned coder and a simple rule on water level, air quality, wind/pressure and soil moisture data. Readers tap buttons to change the sensor, dictionary size and tokens sent, and drag a slider for the cost of a new job. Deep green and white page; companion to the paper Does KDC Extend to a Thin-Client IoT Scalar Sensor?">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a17);--ink:light-dark(#10231f,#e9f2ee);--dim:light-dark(#4d625c,#a6bab3);--line:light-dark(#cfdad6,#2b423b);--tok:light-dark(#00463c,#d3eda0);--ontok:light-dark(#fff,#0b1a17);--pair:light-dark(#7f9690,#7f9690);--soft:light-dark(#e6f5c8,#16352d);--bad:light-dark(#c93a22,#ff8a76)}
@@ -36,23 +36,23 @@ header p{color:#d5e5df}
 @media(max-width:520px){#hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header><div class="in">
-<h1>How little can a tiny sensor send and still raise the right alarm?</h1>
-<p>A small battery sensor takes readings and sends them by radio to a gateway, which decides whether to warn you. Sending costs battery and airtime. Here are three ways to do it, tested on four kinds of sensor data.</p>
+<h1>KDC-inspired tokens vs our learned coder on tiny sensors</h1>
+<p>A small battery sensor takes readings and sends them by radio to a gateway, which decides whether to warn you. Sending costs battery and airtime. So how little can it send and still raise the right alarm? We compare tokens, the idea behind KDC, with our own small coder on four kinds of sensor data. A simple rule is there as a check.</p>
 <div id="ways">
-<div><h2>KDC-style codes</h2><div class="flow"><span>Sensor looks up a shared dictionary</span><b>1 to 4 bytes</b><span>Gateway looks up the same dictionary</span></div>
-<p>Both ends hold the same list of typical patterns. The sensor sends only the pattern numbers, called tokens.</p></div>
-<div><h2>Learned coder</h2><div class="flow"><span>Small neural network squeezes the readings</span><b>8 bytes</b><span>Its other half decides</span></div>
+<div><h2>KDC-inspired tokens</h2><div class="flow"><span>Sensor looks up a shared dictionary</span><b>1 to 4 bytes</b><span>Gateway looks up the same dictionary</span></div>
+<p>Both ends hold the same list of typical patterns. The sensor sends only the pattern numbers. Those numbers are the tokens.</p></div>
+<div><h2>Our learned coder</h2><div class="flow"><span>Small neural network squeezes the readings</span><b>8 bytes</b><span>Its other half decides</span></div>
 <p>Two small networks trained together for one job. The paper calls this the learned pair.</p></div>
 <div><h2>Simple rule</h2><div class="flow"><span>Readings</span><b>Fixed check</b><span>Alarm or no alarm</span></div>
 <p>A check written by a person, with no AI. It shows whether the clever methods are worth it.</p></div>
 </div>
 <p><strong>What is KDC?</strong> Knowledge-Driven Communication, from UC San Diego, sends meaning in place of raw data. It was built for cameras and similar rich sensors, and needs large AI models at both ends. A tiny sensor cannot hold those, so this test uses a cut-down version.</p>
-<h2 id="res">The result: codes send the least, but match the learned coder on only one sensor in four</h2>
+<h2 id="res">The result: tokens send less, but match our learned coder on only one sensor in four</h2>
 <p>The score is F1. 1.0 means every event was caught with no false alarms, and 0 means none were caught. Longer bars are better.</p>
 <div id="hero"></div>
 <div class="figs">
-<div><b>3 bytes, not 8</b><span>on air quality, where codes tie the learned coder</span></div>
-<div><b>10 of 12</b><span>tests where a simple average chose codes better than the Llama AI model</span></div>
+<div><b>3 bytes, not 8</b><span>on air quality, where tokens tie our learned coder</span></div>
+<div><b>10 of 12</b><span>tests where a simple average chose tokens better than the Llama AI model</span></div>
 <div><b>4 KB</b><span>is the size of the larger dictionary, small enough for a tiny sensor</span></div>
 <div><b>2.47 GB</b><span>is the size of the Llama AI model, far too big for one</span></div>
 </div>
@@ -94,8 +94,8 @@ button[aria-pressed=true]{background:var(--tok);color:var(--ontok);border-color:
 @media(max-width:800px){#duel{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section><div class="in">
-<h2>A simple average usually picks better codes than the AI model</h2>
-<p>If the sensor sends only some codes, something must choose the useful ones. One way is to compare each pattern with the average of past real events. The other is to ask Llama 3.2 1B, a language model, which pattern descriptions sound closest to the task. Llama rated nearly all of them alike, so its choice says little.</p>
+<h2>A simple average usually picks better tokens than the AI model</h2>
+<p>If the sensor sends only some tokens, something must choose the useful ones. One way is to compare each pattern with the average of past real events. The other is to ask Llama 3.2 1B, a language model, which pattern descriptions sound closest to the task. Llama rated nearly all of them alike, so its choice says little.</p>
 <div id="duel"></div>
 <p class="small dim">Dots further right are better. Filled dot and first number: simple average. Open dot and second number: Llama. Lines run from F1 0.3 to 0.8. Llama was not tested on soil moisture.</p>
 </div></section>
@@ -117,7 +117,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--tok);margin:0}
 </div></section>
 
 <section><div class="in">
-<h2>Giving the sensor a new job is where codes can save</h2>
+<h2>Giving the sensor a new job is where tokens can save</h2>
 <p>Suppose the sensor must watch for something else. If the same dictionary still works, only a small update is sent to it. If the dictionary must change too, the update is as large as a new learned coder. Drag the slider to see the cost.</p>
 <p><label for="days"><strong>The job changes <span id="dl"></span></strong></label></p>
 <input type="range" id="days" min="0" max="5" step="1" value="3">
@@ -142,10 +142,10 @@ dl{margin:18px 0 0}dt{font-weight:600;margin-top:14px}dd{margin:0;color:var(--di
 <li>It measures a KDC-inspired scheme, not KDC itself, which runs pretrained encoders on the sensing device and avoids a predefined codebook (the dictionary).</li>
 <li>It covers scalar sensors only, and makes no claim about KDC on images, video or LiDAR.</li>
 <li>Event counts are small: 26 test events for air quality and 19 for soil moisture. The air quality tie is 21 events caught against 23, with fewer false alarms.</li>
-<li>The “KDC-style codes” bars pick the best of several settings by test score, which flatters codes slightly.</li>
-<li>The best wind/pressure and soil moisture results send all four codes, so nothing had to choose between them.</li>
+<li>The “KDC-inspired tokens” bars pick the best of several settings by test score, which flatters tokens slightly.</li>
+<li>The best wind/pressure and soil moisture results send all four tokens, so nothing had to choose between them.</li>
 <li>Wind/pressure data come from storm-track records and soil moisture data from a weather archive, not from single field sensors.</li>
-<li>The learned coder’s published scores were reproduced exactly in all four cases before codes were scored.</li></ul>
+<li>Our learned coder’s published scores were reproduced exactly in all four cases before tokens were scored.</li></ul>
 <p class="small dim">KDC: Chen et al., “From Bits to Tokens”, USENIX NSDI ’26. Learned coder: <a href="https://doi.org/10.5281/zenodo.24544056">doi.org/10.5281/zenodo.24544056</a></p></div>
 </div></section>
 
@@ -163,10 +163,10 @@ const $=i=>document.getElementById(i),f1=a=>2*a[0]/(2*a[0]+a[1]+a[2]),f=x=>x.toF
 const best=c=>Object.keys(D[c]).filter(k=>k.endsWith('p')).reduce((a,b)=>f1(D[c][b])>f1(D[c][a])?b:a);
 
 $('hero').innerHTML=Object.keys(D).map(c=>{const k=best(c),b=BY[k.slice(0,-2)];
- return `<div><h3>${NM[c]}</h3>`+[['KDC-style codes, '+b+' B',D[c][k],'#e6f5c8'],['Learned coder, 8 B',D[c].pair,'#fff'],['Simple rule',D[c].rule,'#8fb5aa']].map(([n,a,col])=>`<div class="r"><div class="l"><span>${n}</span><b class="n">${f(f1(a))}</b></div><div class="t"><i style="width:${f1(a)*100}%;background:${col}"></i></div></div>`).join('')+'</div>'}).join('');
+ return `<div><h3>${NM[c]}</h3>`+[['KDC-inspired tokens, '+b+' B',D[c][k],'#e6f5c8'],['Our coder, 8 B',D[c].pair,'#fff'],['Simple rule',D[c].rule,'#8fb5aa']].map(([n,a,col])=>`<div class="r"><div class="l"><span>${n}</span><b class="n">${f(f1(a))}</b></div><div class="t"><i style="width:${f1(a)*100}%;background:${col}"></i></div></div>`).join('')+'</div>'}).join('');
 
 let S={c:'Dust',k:'256',n:'2',r:'p',d:3};
-const C=[['c','Sensor',Object.keys(D).map(x=>[x,NM[x]])],['k','Dictionary size',[['256','256 patterns'],['64','64 patterns']]],['n','Codes sent',[['4','All four'],['2','Top two'],['1','Top one']]],['r','Who picks the codes',[['p','Simple average'],['l','Llama 3.2 1B']]]];
+const C=[['c','Sensor',Object.keys(D).map(x=>[x,NM[x]])],['k','Dictionary size',[['256','256 patterns'],['64','64 patterns']]],['n','Tokens sent',[['4','All four'],['2','Top two'],['1','Top one']]],['r','Who picks the tokens',[['p','Simple average'],['l','Llama 3.2 1B']]]];
 $('ctl').innerHTML=C.map(([g,l,o])=>`<fieldset><legend>${l}</legend><div class="seg">${o.map(([v,t])=>`<button type="button" id="${g}-${v}" data-g="${g}" data-v="${v}">${t}</button>`).join('')}</div></fieldset>`).join('');
 const P=['M0 44C15 40 25 46 50 40S80 42 100 38','M0 38C20 40 40 30 60 34S90 30 100 28','M0 28C20 26 40 18 60 20S90 10 100 10','M0 10C20 6 40 8 55 14S85 24 100 26'],KEEP={4:[0,1,2,3],2:[2,3],1:[2]};
 function draw(){
@@ -174,23 +174,23 @@ function draw(){
  document.querySelectorAll('#ctl button').forEach(b=>{b.setAttribute('aria-pressed',S[b.dataset.g]===b.dataset.v&&!(b.dataset.g==='r'&&noRank));if(b.dataset.g==='r')b.disabled=noRank||(noL&&b.dataset.v==='l')});
  $('win').innerHTML=P.map((p,i)=>{const k=KEEP[S.n].includes(i);return `<div class="${k?'k':''}"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="${k?p:'M0 27H100'}"/></svg>${k?'Sent':'Filled in'}</div>`}).join('');
  const a=D[S.c][S.k+'-'+S.n+'-'+S.r],by=BY[S.k+'-'+S.n],x=f1(a),p=f1(D[S.c].pair),g=x-p;
- $('say').textContent=`Sends ${by} ${by>1?'bytes':'byte'}. ${Math.abs(g)<.005?'Ties the learned coder, which sends 8':g>0?'Beats the learned coder by '+f(g):'Scores '+f(-g)+' below the learned coder, which sends 8'}.`;
- $('det').textContent=`Catches ${a[0]} of ${a[0]+a[2]} events and raises ${a[1]} false alarms in ${a[1]+a[3]} quiet batches. The learned coder catches ${D[S.c].pair[0]} with ${D[S.c].pair[1]} false alarms.`;
- $('out').innerHTML=[['Your choice',x,'--tok'],['Learned coder',p,'--pair'],['Simple rule',f1(D[S.c].rule),'--pair']].map(([n,v,c])=>`<div class="row"><span>${n}</span><div><div class="bar" style="width:${v*100}%;background:var(${c})"></div></div><b class="n">${f(v)}</b></div>`).join('');
+ $('say').textContent=`Sends ${by} ${by>1?'bytes':'byte'}. ${Math.abs(g)<.005?'Ties our learned coder, which sends 8':g>0?'Beats our learned coder by '+f(g):'Scores '+f(-g)+' below our learned coder, which sends 8'}.`;
+ $('det').textContent=`Catches ${a[0]} of ${a[0]+a[2]} events and raises ${a[1]} false alarms in ${a[1]+a[3]} quiet batches. Our learned coder catches ${D[S.c].pair[0]} with ${D[S.c].pair[1]} false alarms.`;
+ $('out').innerHTML=[['Tokens',x,'--tok'],['Our coder',p,'--pair'],['Simple rule',f1(D[S.c].rule),'--pair']].map(([n,v,c])=>`<div class="row"><span>${n}</span><div><div class="bar" style="width:${v*100}%;background:var(${c})"></div></div><b class="n">${f(v)}</b></div>`).join('');
 }
-const DEMO=[['Dust','256','2','p','Start with air quality. The sensor sends two codes, only 3 bytes, and ties the learned coder.'],['Dust','256','2','l','Now Llama, the AI model, picks the two codes. Same bytes, but the score drops.'],['Dust','256','1','p','Back to the simple average, sending just one code. That is 2 bytes, and the score is lower.'],['Flood','64','2','p','Switch to water level. This is the best the codes can do here, and the learned coder and the simple rule both beat it.'],['Storm','256','4','p','On wind/pressure, sending all four codes comes close to the learned coder with half the bytes.']];
+const DEMO=[['Dust','256','2','p','Start with air quality. The sensor sends two tokens, only 3 bytes, and ties our learned coder.'],['Dust','256','2','l','Now Llama, the AI model, picks the two tokens. Same bytes, but the score drops.'],['Dust','256','1','p','Back to the simple average, sending just one token. That is 2 bytes, and the score is lower.'],['Flood','64','2','p','Switch to water level. This is the best the tokens can do here, and our learned coder and the simple rule both beat it.'],['Storm','256','4','p','On wind/pressure, sending all four tokens comes close to our learned coder with half the bytes.']];
 let tm=0;
 function stop(msg){clearTimeout(tm);tm=0;$('play').textContent='▶ Play demo';$('cap').textContent=msg}
 function step(i){if(i>=DEMO.length)return stop('That is the demo. Now press the buttons yourself: pick a sensor, then change one thing at a time.');
- const [c,k,n,q,m]=DEMO[i];Object.assign(S,{c,k,n,r:q});draw();$('cap').textContent=`${i+1} of ${DEMO.length}. ${m} Score: ${f(f1(D[c][k+'-'+n+'-'+q]))}, learned coder ${f(f1(D[c].pair))}.`;$('play').textContent='■ Stop';tm=setTimeout(step,7000,i+1)}
+ const [c,k,n,q,m]=DEMO[i];Object.assign(S,{c,k,n,r:q});draw();$('cap').textContent=`${i+1} of ${DEMO.length}. ${m} Score: ${f(f1(D[c][k+'-'+n+'-'+q]))}, our learned coder ${f(f1(D[c].pair))}.`;$('play').textContent='■ Stop';tm=setTimeout(step,7000,i+1)}
 $('play').addEventListener('click',()=>tm?stop('Demo stopped. Press the buttons yourself, or play it again.'):step(0));
 $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(tm)stop('Demo stopped. You are in control now.');S[b.dataset.g]=b.dataset.v;draw()});
 
 const X=v=>(v-.3)/.5*100;
 $('duel').innerHTML=['Flood','Dust','Storm'].map(c=>`<div><h3>${NM[c]}</h3>`+['256-2','256-1','64-2','64-1'].map(k=>{const p=f1(D[c][k+'-p']),l=f1(D[c][k+'-l']),[K,n]=k.split('-');
- return `<div class="d"><div class="v"><span>${K} patterns, ${n==='2'?'two codes':'one code'} sent</span><span class="n">${p>l?`<b>${f(p)}</b> vs ${f(l)}`:`${f(p)} vs <b style="color:var(--bad)">${f(l)}</b>, Llama wins`}</span></div><div class="tr"><u style="left:${X(Math.min(p,l))}%;width:${Math.abs(p-l)/.5*100}%"></u><i style="left:${X(p)}%"></i><i class="m" style="left:${X(l)}%"></i></div></div>`}).join('')+'</div>').join('');
+ return `<div class="d"><div class="v"><span>${K} patterns, ${n==='2'?'two tokens':'one token'} sent</span><span class="n">${p>l?`<b>${f(p)}</b> vs ${f(l)}`:`${f(p)} vs <b style="color:var(--bad)">${f(l)}</b>, Llama wins`}</span></div><div class="tr"><u style="left:${X(Math.min(p,l))}%;width:${Math.abs(p-l)/.5*100}%"></u><i style="left:${X(p)}%"></i><i class="m" style="left:${X(l)}%"></i></div></div>`}).join('')+'</div>').join('');
 
-const T=[[1,'every day'],[7,'every week'],[14,'every two weeks'],[30,'every month'],[90,'every three months'],[365,'once a year']],U=[['Codes: new average only',16],['Codes: new priority list, 64 patterns',64],['Codes: new priority list, 256 patterns',256],['Codes: new dictionary and list, 256 patterns',4352],['Learned coder: new sensor half',4496]];
+const T=[[1,'every day'],[7,'every week'],[14,'every two weeks'],[30,'every month'],[90,'every three months'],[365,'once a year']],U=[['Tokens: new average only',16],['Tokens: new priority list, 64 patterns',64],['Tokens: new priority list, 256 patterns',256],['Tokens: new dictionary and list, 256 patterns',4352],['Learned coder: new sensor half',4496]];
 function upd(){const [d,t]=T[S.d];$('days').value=S.d;$('days').setAttribute('aria-valuetext',t);$('dl').textContent=t;
  $('upd').innerHTML=U.map(([n,b])=>{const q=b/d/72*100;return `<div class="u"><div class="l"><span>${n} <span class="dim n">${b.toLocaleString('en')} B</span></span><b class="n">${q>=10?Math.round(q).toLocaleString('en'):q.toFixed(1)}%</b></div><div class="t"><div class="bar ${q>100?'over':''}" style="width:${Math.min(100,q)}%"></div></div></div>`}).join('')}
 $('days').addEventListener('input',e=>{S.d=+e.target.value;upd()});
